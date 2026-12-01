@@ -100,33 +100,27 @@ def test_polygone_convexe_donne_n_moins_deux_triangles(points, nb_triangles):
         assert aire_triangle(a, b, c) > 0
 
 
-# --- Cas dont le comportement attendu reste à clarifier avec l'énoncé --------
+# --- Cas limites : décisions prises (documentées dans le module geometry) -----
 
 
-@pytest.mark.skip(
-    reason="TODO : clarifier le comportement pour des points tous alignés"
-)
 def test_points_alignes():
-    """Points tous alignés : liste vide ou erreur, à définir avec l'énoncé."""
+    """Points tous alignés : l'enveloppe est un segment, aucun triangle."""
     assert triangulate([(0.0, 0.0), (1.0, 1.0), (2.0, 2.0)]) == []
 
 
-@pytest.mark.skip(reason="TODO : clarifier la politique de gestion des doublons")
 def test_doublons():
-    """Doublons : suppression ou rejet, à définir avec l'énoncé."""
+    """Doublons : seul le premier point est utilisé, l'indice reste celui d'origine."""
     assert triangulate([(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (0.0, 0.0)]) == [(0, 1, 2)]
 
 
-@pytest.mark.skip(reason="TODO : clarifier la gestion des coordonnées non finies")
 def test_coordonnees_non_finies():
-    """NaN et infinis : rejet ou traitement, à définir avec l'énoncé."""
+    """NaN et infinis : rejet explicite par ``ValueError``."""
     with pytest.raises(ValueError):
         triangulate([(0.0, 0.0), (1.0, 0.0), (float("nan"), 1.0)])
 
 
-@pytest.mark.skip(reason="TODO : clarifier le cas d'un point sur une arête")
 def test_point_sur_une_arete():
-    """Un point exactement sur une arête ne doit pas produire de triangle dégénéré."""
+    """Un point exactement sur une arête est absorbé sans triangle dégénéré."""
     triangles = triangulate([(0.0, 0.0), (2.0, 0.0), (1.0, 0.0), (0.0, 2.0)])
 
     assert all(len(set(triangle)) == 3 for triangle in triangles)
