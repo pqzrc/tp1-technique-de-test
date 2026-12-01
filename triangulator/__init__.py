@@ -1,5 +1,7 @@
-"""Micro-service de triangulation d'ensembles de points 2D.
+"""Micro-service de triangulation d'ensembles de points 2D."""
 
-Ce paquet contient la logique du service ``Triangulator`` :
-- ``geometry`` : l'algorithme de triangulation (à implémenter).
-"""
+from __future__ import annotations
+
+from . import geometry, point_set_manager, serialization
+
+__all__ = ["geometry", "point_set_manager", "serialization"]
