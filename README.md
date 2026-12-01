@@ -286,4 +286,102 @@ Dans cette logique 4 rendus sont attendus :
   votre plan initial était bon/mauvais, etc.
   Ce document doit également être rendu à la fin de la dernière séance.
 
+## Manuel d'utilisation
+
+### Mise en place de l'environnement
+
+```shell
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt -r dev_requirements.txt
+```
+
+Toutes les commandes ci-dessous supposent le virtualenv activé. Sinon, on peut
+surcharger l'interpréteur utilisé par le `Makefile` :
+
+```shell
+make test PYTHON=.venv/bin/python
+```
+
+### Lancement du service
+
+```shell
+flask --app triangulate run --port 8081
+```
+
+Le service lit deux variables d'environnement :
+
+| Variable | Défaut | Rôle |
+| --- | --- | --- |
+| `POINT_SET_MANAGER_URL` | `http://localhost:8080` | URL de base du `PointSetManager` |
+| `POINT_SET_MANAGER_TIMEOUT` | `5` | Timeout (secondes) des appels au `PointSetManager` |
+
+Exemple d'appel une fois le service démarré :
+
+```shell
+curl -s http://localhost:8081/triangulation/<point_set_id> --output triangles.bin
+```
+
+### Tests
+
+| Commande | Effet |
+| --- | --- |
+| `make test` | tous les tests (unitaires + performance) |
+| `make unit_test` | tous les tests sauf ceux marqués `performance` |
+| `make perf_test` | uniquement les tests marqués `performance` |
+
+Les tests de performance sont isolés par le marqueur `performance` déclaré dans
+`pyproject.toml`, d'où l'exclusion via `-m "not performance"`.
+
+Pour cibler un fichier ou un test précis, passer directement par `pytest` :
+
+```shell
+pytest tests/test_triangulation.py
+pytest tests/test_api.py -k invalide -vv
+```
+
+### Couverture
+
+```shell
+make coverage
+```
+
+La target enchaîne trois étapes : `coverage run -m pytest -m "not performance"`,
+le rapport console (`coverage report -m`, avec les lignes non couvertes) et le
+rapport HTML (`coverage html`). Ce dernier est consultable dans
+[htmlcov/index.html](htmlcov/index.html).
+
+La mesure ne porte que sur le package `triangulator` (`[tool.coverage.run]` dans
+`pyproject.toml`), pour ne pas gonfler artificiellement le taux avec le code des
+tests.
+
+### Qualité de code
+
+```shell
+make lint
+```
+
+Équivalent à `ruff check .` sur l'ensemble du dépôt, avec les règles de
+`pyproject.toml` (dont `D`, qui impose la documentation de tout le code).
+Pour appliquer les corrections automatiques possibles :
+
+```shell
+ruff check . --fix
+```
+
+### Documentation
+
+```shell
+make doc
+```
+
+Régénère la documentation HTML dans `docs/triangulator` via `pdoc3` (le dossier
+est supprimé avant génération pour éviter les fichiers obsolètes). Point
+d'entrée : [docs/triangulator/index.html](docs/triangulator/index.html).
+
+
+```shell
+make lint && make unit_test && make perf_test && make coverage && make doc
+```
+
 # Bon courage !
