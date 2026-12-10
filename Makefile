@@ -14,10 +14,10 @@ unit_test:
 	$(PYTHON) -m pytest -m "not performance"
 
 perf_test:
-	$(PYTHON) -m pytest -m performance
+	$(PYTHON) -m pytest -s -m performance
 
 coverage:
-	-$(PYTHON) -m coverage run -m pytest -m "not performance"
+	$(PYTHON) -m coverage run -m pytest -m "not performance"
 	$(PYTHON) -m coverage report -m
 	$(PYTHON) -m coverage html
 

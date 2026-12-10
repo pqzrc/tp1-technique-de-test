@@ -1,5 +1,10 @@
 # Plan de tests
 
+> Plan initial, gardé pour comparer ce qui était prévu et ce qui a finalement
+> été fait. Les tests de la version finale simulent le PointSetManager
+> plutôt que de lancer le service. Le bilan
+> des choix est dans [RETEX.md](RETEX.md).
+
 On utilisera pytest et on simulera les réponses du PointSetManager pour tester les différents cas, même quand ce service est indisponible. Les tests seront écrits avant l'implémentation. Chaque cas indiquera ses données d'entrée, le résultat attendu et les assertions permettant de le vérifier.
 
 Les comportements non précisés par le sujet seront clarifiés avant d'être figés dans les tests : ordre des octets du format binaire, traitement des doublons, points alignés, coordonnées non finies et réponse HTTP en cas de contenu distant invalide. Pour moins de trois points, les tests actuels retiennent une liste de triangles vide.
